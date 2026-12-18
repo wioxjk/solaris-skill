@@ -236,6 +236,19 @@ zlogin -C <vm>                   # VM serial console
 pkgin install <pkg>              # inside pkgsrc zones (/opt/local)
 ```
 
+## sshd won't start (OmniOS/SMF)
+```sh
+svcs -xv ssh                          # SMF explanation
+tail -50 /var/svc/log/network-ssh:default.log
+svcprop -p start/exec ssh             # real sshd path
+/usr/lib/ssh/sshd -t                  # validate config (prints bad line)
+/usr/lib/ssh/sshd -D -ddd -p 2222     # foreground debug on alt port
+svcadm clear ssh                       # leave maintenance state
+svcadm restart ssh                     # keep an existing session open while testing
+# illumos: key-only users need NP state, *LK* accounts are refused
+passwd -N <user>
+```
+
 ## Backup / recovery
 ```sh
 # ZFS replication

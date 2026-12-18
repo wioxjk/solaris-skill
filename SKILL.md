@@ -243,6 +243,7 @@ OmniOS CE is the illumos distribution aimed at servers, storage and virtualizati
 - Building OmniOS from source: `omni` utility from the extra repo (`developer/omni`), forks of illumos-omnios, omnios-build, pkg5, kayak on GitHub.
 - Identity: `cat /etc/release` shows `OmniOS v11 r1510xx`; `uname -v` shows the omnios build string.
 - **Man pages**: the full illumos man set is browsable at man.omnios.org (`https://man.omnios.org/<section>/<name>`, e.g. `man8/zfs`). Prefer it over Oracle Solaris docs — flags and defaults differ (loader vs GRUB, `beadm`, LX brands). Legacy `1m` admin pages live in section `8`. Task-to-page mapping in [omnios-manpages.md](omnios-manpages.md).
+- **SSH bastions/hardening**: full OpenSSH bastion config, cert/FIDO2 authentication, crypto pinning, and a "sshd won't start" SMF-first debugging runbook in [ssh-bastion.md](ssh-bastion.md). Key OmniOS gotchas: run `sshd -t` after every `pkg update` (legacy options can prevent the service starting), and key-only users need `passwd -N` (NP state) because `useradd` accounts with `*LK*` in `/etc/shadow` are refused by sshd even with a valid key.
 
 ## Common Pitfalls
 
@@ -265,3 +266,4 @@ OmniOS CE is the illumos distribution aimed at servers, storage and virtualizati
 - [cheatsheet.md](cheatsheet.md) — one-line command reference organized by task.
 - [omnios-manpages.md](omnios-manpages.md) — man.omnios.org reference: section map and task-to-manpage index for OmniOS.
 - [sun-docs-library.md](sun-docs-library.md) — filibeto.org Sun library: site map and BluePrints organized by admin task.
+- [ssh-bastion.md](ssh-bastion.md) — OpenSSH bastion hardening on OmniOS plus a "sshd won't start" debugging runbook.
