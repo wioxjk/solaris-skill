@@ -79,7 +79,7 @@ First determine what is actually running, since commands differ significantly:
 - Solaris 10: `/etc/hostname.<iface>`, `ifconfig`, `ndd` for driver tuning, `/etc/nodename`, `/etc/defaultdomain`.
 - DNS: `/etc/resolv.conf` + `nsswitch.conf`; restart `name-service-cache` after edits.
 - Multipathing: `mpathadm`; aggregation: `dladm create-aggr`.
-- Firewalls: IPFilter (`ipf`, `ipfstat`) on Solaris; `pf` on illumos/SmartOS.
+- Firewalls: IPFilter (`ipf`, `ipfstat`) on Solaris; `pf` on illumos/SmartOS. Full OmniOS IPFilter runbook (ports, host allow/deny, logging) in [omnios-firewall.md](omnios-firewall.md).
 
 ## Filesystems & Storage
 
@@ -244,6 +244,7 @@ OmniOS CE is the illumos distribution aimed at servers, storage and virtualizati
 - Identity: `cat /etc/release` shows `OmniOS v11 r1510xx`; `uname -v` shows the omnios build string.
 - **Man pages**: the full illumos man set is browsable at man.omnios.org (`https://man.omnios.org/<section>/<name>`, e.g. `man8/zfs`). Prefer it over Oracle Solaris docs — flags and defaults differ (loader vs GRUB, `beadm`, LX brands). Legacy `1m` admin pages live in section `8`. Task-to-page mapping in [omnios-manpages.md](omnios-manpages.md).
 - **SSH bastions/hardening**: full OpenSSH bastion config, cert/FIDO2 authentication, crypto pinning, and a "sshd won't start" SMF-first debugging runbook in [ssh-bastion.md](ssh-bastion.md). Key OmniOS gotchas: run `sshd -t` after every `pkg update` (legacy options can prevent the service starting), and key-only users need `passwd -N` (NP state) because `useradd` accounts with `*LK*` in `/etc/shadow` are refused by sshd even with a valid key.
+- **Firewall (IPFilter)**: `svcadm enable ipfilter` + rules in `/etc/ipf/ipf.conf`. Opening/closing ports, allowing/denying specific hosts and subnets (incl. ippool address pools), enabling/disabling per-rule logging with `log body` + `ipmon`, and the boot-persistence gotcha (rules only load at boot when `firewall_config_default/policy = custom` is set). Full runbook in [omnios-firewall.md](omnios-firewall.md).
 
 ## Common Pitfalls
 
@@ -267,3 +268,4 @@ OmniOS CE is the illumos distribution aimed at servers, storage and virtualizati
 - [omnios-manpages.md](omnios-manpages.md) — man.omnios.org reference: section map and task-to-manpage index for OmniOS.
 - [sun-docs-library.md](sun-docs-library.md) — filibeto.org Sun library: site map and BluePrints organized by admin task.
 - [ssh-bastion.md](ssh-bastion.md) — OpenSSH bastion hardening on OmniOS plus a "sshd won't start" debugging runbook.
+- [omnios-firewall.md](omnios-firewall.md) — IPFilter administration on OmniOS: enable/reload, open/close ports, host allow/deny with ippool, logging on/off.

@@ -249,6 +249,28 @@ svcadm restart ssh                     # keep an existing session open while tes
 passwd -N <user>
 ```
 
+## IPFilter firewall (OmniOS)
+```sh
+svcadm enable ipfilter                 # start; disable -t = off until reboot
+ipf -Fa -f /etc/ipf/ipf.conf           # flush + load rules now
+# Boot persistence (required once):
+svccfg -s ipfilter:default setprop firewall_config_default/policy = astring: "custom"
+svccfg -s ipfilter:default setprop firewall_config_default/custom_policy_file = astring: "/etc/ipf/ipf.conf"
+svcadm refresh ipfilter
+# Rules (/etc/ipf/ipf.conf)
+pass in quick proto tcp from any to any port = 22 flags S/SA keep state
+block in quick proto tcp from any to any port = 23
+block in log body quick from 203.0.113.66 to any     # log + deny a host
+# Logging
+ipmon -D                               # daemon -> syslog local0
+# /etc/syslog.conf (TAB separator): local0.debug  /var/log/ipmon.log
+svcadm restart system-log
+# Inspect
+ipfstat -io                            # loaded rules
+ipfstat -hio                           # rules + hit counters
+ipfstat -t                             # live state table top
+```
+
 ## Backup / recovery
 ```sh
 # ZFS replication
